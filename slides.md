@@ -221,3 +221,75 @@ css: unocss
 - Make sure the history list is loaded from `localStorage` when the page reloads
 
 [Solution](/calculator/part4.js)
+
+---
+
+# Exercise: Advent calendar
+
+- Open the [start project](/calculator/CalculatorStart.zip)
+- Run `npm install` in the root of the project
+- Run `npm run start` in the root of the project to spin up the server
+- The html, css is already written for this project
+- Complete the index.js file to make it a functioning Advent calendar app
+
+---
+
+# Overview of the app
+
+- The screen is filled with all 24 boxes 
+- A user can click on a box
+- If the box is allowed to be opened (the day is today or in the past) the box opens and shows a message
+- If the box is not allowed to be opened an alert message is shown
+- The opened boxes are stored in localStorage so they stay opened on reload
+- The color of a box is a random color
+
+---
+
+# Advent calendar: Part 1
+
+- Create a function `hasOpenedAdventItem` that gets an itemNumber as input and returns a boolean whether that adventItem has already been opened. Store the itemNumbers of all opened items in localStorage.
+- Create a function `displayItems`, in this function create a variable `mappedAdventItems` that is the same list of adventItems that is given, plus the property `isOpened` which you then calculate with the function above.
+- Then for each item in this mapped list call the function `addAdventItem`.
+
+--- 
+
+# Advent calendar: Part 1 (continued)
+
+- In the function `addAdventItem` the following html should be created based on the item.
+```javascript
+<button class="advent_box_item">
+  <div class="day_number_box">
+    <h1>{day_number}</h1>
+  </div>
+  <div class="advent_content"><p>{title}</p></div>
+</button>
+```
+
+
+- Add all items to the DOM. After clearing the existing items.
+
+[Solution](/advent/part1.js)
+
+--- 
+
+# Advent calendar: Part 2
+
+- The opacity of the button should be 1 if the item is opened otherwise 0.5
+- The content of the title is the name of the item if opened otherwise it should say locked
+- The color of day_number_box should be a random color each time
+
+[Solution](/advent/part2.js)
+
+---
+
+# Advent calendar: Part 3
+
+- The click on the button should call the function `onClickAdventItem` and pass the item as parameter
+- In the `onClickAdventItem` function you need to convert the day of the item to a JS date object. You make the date the current year, the month December and the day is the daynumber of that item.
+- If the item date is greater than the current date a message should be shown that the item is still locked
+- Otherwise a message should appear that says which item you have opened
+- The opened list should be updated (make sure an item does not come in the list twice if the item was already in the list)
+- Then the screen should be cleared and all items should come back on the screen with the `displayItems` function
+- Call that function also when starting up the app
+
+[Solution](/advent/part3.js)
