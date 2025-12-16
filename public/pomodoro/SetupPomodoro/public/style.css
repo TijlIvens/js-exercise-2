@@ -1,0 +1,84 @@
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #e74c3c;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background-color 0.5s;
+}
+
+body.break-mode {
+  background-color: #2ecc71;
+}
+
+.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 3rem;
+  border-radius: 20px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+#mode-display {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#timer {
+  font-size: 6rem;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.controls button,
+.mode-controls button,
+#set-time-btn {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 5px;
+  margin: 5px;
+  cursor: pointer;
+  background-color: white;
+  color: #333;
+  transition: transform 0.1s;
+}
+
+.controls button:active {
+  transform: scale(0.95);
+}
+
+.mode-controls {
+  margin-top: 20px;
+}
+
+.mode-controls button.active {
+  background-color: #34495e;
+  color: white;
+}
+
+#custom-time-container {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#custom-time {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  width: 80px;
+}
+
+.hidden {
+  display: none;
+}
