@@ -35,3 +35,95 @@ const questions = [
     correct: 3,
   },
 ];
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+const nextBtn = document.getElementById("next-btn");
+const nextBtnContainer = document.getElementById("next-btn-container");
+const quizContainer = document.getElementById("quiz-container");
+const scoreContainer = document.getElementById("score-container");
+const finalScoreElement = document.getElementById("final-score");
+const restartBtn = document.getElementById("restart-btn");
+const highScoreElement = document.getElementById("high-score");
+
+const loadHighScore = () => {
+  const highScore = localStorage.getItem("quizHighScore") || 0;
+  highScoreElement.innerText = highScore;
+};
+
+const showQuestion = () => {
+  const questionElement = document.getElementById("question-text");
+  const answersContainer = document.getElementById("answers-container");
+  const feedback = document.getElementById("feedback");
+
+  answersContainer.innerHTML = "";
+  feedback.classList.add("hidden");
+  nextBtnContainer.classList.add("hidden");
+
+  const currentQuestion = questions[currentQuestionIndex];
+  questionElement.innerText = currentQuestion.question;
+
+  currentQuestion.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.innerText = answer;
+    button.addEventListener("click", () => selectAnswer(index, button));
+    answersContainer.appendChild(button);
+  });
+};
+
+const selectAnswer = (index, button) => {
+  const currentQuestion = questions[currentQuestionIndex];
+  const feedback = document.getElementById("feedback");
+
+  const buttons = document.querySelectorAll("#answers-container button");
+  buttons.forEach((btn) => (btn.disabled = true));
+
+  if (index === currentQuestion.correct) {
+    button.classList.add("correct");
+    score++;
+    feedback.innerText = "Correct!";
+    feedback.style.color = "green";
+  } else {
+    button.classList.add("incorrect");
+    buttons[currentQuestion.correct].classList.add("correct");
+    feedback.innerText = "Incorrect!";
+    feedback.style.color = "red";
+  }
+  feedback.classList.remove("hidden");
+  nextBtnContainer.classList.remove("hidden");
+};
+
+nextBtn.addEventListener("click", () => {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < questions.length) {
+    showQuestion();
+  } else {
+    showScore();
+  }
+});
+
+const showScore = () => {
+  quizContainer.classList.add("hidden");
+  nextBtnContainer.classList.add("hidden");
+  document.getElementById("feedback").classList.add("hidden");
+  scoreContainer.classList.remove("hidden");
+  finalScoreElement.innerText = `${score} / ${questions.length}`;
+
+  const currentHighScore = localStorage.getItem("quizHighScore") || 0;
+  if (score > currentHighScore) {
+    localStorage.setItem("quizHighScore", score);
+    loadHighScore();
+  }
+};
+
+restartBtn.addEventListener("click", () => {
+  currentQuestionIndex = 0;
+  score = 0;
+  scoreContainer.classList.add("hidden");
+  quizContainer.classList.remove("hidden");
+  showQuestion();
+});
+
+loadHighScore();
+showQuestion();

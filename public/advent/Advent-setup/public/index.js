@@ -1,3 +1,5 @@
+const adventList = document.getElementById("advent_list");
+
 const adventPresents = [
   { day: 1, name: "Chocolate Bar" },
   { day: 2, name: "Mini Puzzle" },
@@ -24,3 +26,87 @@ const adventPresents = [
   { day: 23, name: "Customizable Photo Ornament" },
   { day: 24, name: "Small Gift Card" },
 ];
+
+const getRandomColor = () => {
+  const randomColor = Math.floor(Math.random() * 16777215).toString(16);
+  return `#${randomColor}`;
+};
+
+const hasOpenedAdventItem = (item) => {
+  const openedItemsString = localStorage.getItem("opened-items");
+  const openedItems = openedItemsString ? openedItemsString.split(",") : [];
+
+  return openedItems.includes(item.day.toString());
+};
+
+const onClickAdventItem = (item) => {
+  const adventDate = getDateOfAdventItem(item);
+  const currentDate = new Date();
+
+  if (adventDate > currentDate) {
+    alert("This advent item has not been unlocked yet!");
+  } else {
+    alert(`You have unlocked: ${item.name}!`);
+
+    const hasOpened = hasOpenedAdventItem(item);
+
+    if (!hasOpened) {
+      const openedItemsString = localStorage.getItem("opened-items");
+      const openedItems = openedItemsString ? openedItemsString.split(",") : [];
+
+      openedItems.push(item.day.toString());
+
+      localStorage.setItem("opened-items", openedItems.join(","));
+
+      displayItems();
+    }
+  }
+};
+
+const getDateOfAdventItem = (item) => {
+  const currentDate = new Date();
+
+  const adventDate = new Date(currentDate.getFullYear(), 11, item.day);
+
+  return adventDate;
+};
+
+const addAdventItem = (item, isOpened) => {
+  const itemBoxButton = document.createElement("button");
+  itemBoxButton.classList.add("advent_box_item");
+  itemBoxButton.style.opacity = isOpened ? 1 : 0.5;
+  itemBoxButton.addEventListener("click", () => onClickAdventItem(item));
+
+  const dayNumberBox = document.createElement("div");
+  dayNumberBox.classList.add("day_number_box");
+  dayNumberBox.style.backgroundColor = getRandomColor();
+  const dayNumber = document.createElement("h1");
+  dayNumber.innerText = item.day;
+  dayNumberBox.appendChild(dayNumber);
+
+  const adventItemContentBox = document.createElement("div");
+  adventItemContentBox.classList.add("advent_content");
+  const adventItemName = document.createElement("p");
+  adventItemName.innerText = isOpened ? item.name : "locked";
+  adventItemContentBox.appendChild(adventItemName);
+
+  itemBoxButton.appendChild(dayNumberBox);
+  itemBoxButton.appendChild(adventItemContentBox);
+
+  adventList.appendChild(itemBoxButton);
+};
+
+const displayItems = () => {
+  adventList.innerHTML = "";
+
+  const mappedAdventItems = adventPresents.map((item) => {
+    const isOpened = hasOpenedAdventItem(item);
+    return { item, isOpened };
+  });
+
+  mappedAdventItems.forEach(({ item, isOpened }) =>
+    addAdventItem(item, isOpened)
+  );
+};
+
+displayItems();
